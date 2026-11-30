@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0b0e"><title>BTS · ARIRANG｜手势卡牌</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230c0b0e'/%3E%3Cpath d='M9 8L18 13V32L9 27M31 8L22 13V32L31 27' fill='%23e6d3b5'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0c0b0e;--ink:#f5ecdf;--muted:#b4aaac;--gold:#e3caaa;--line:rgba(232,210,183,.28);--glass:rgba(47,42,48,.4);--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;--sans:"Segoe UI","Microsoft YaHei",sans-serif}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans)}body{overflow:hidden}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:6px}button{touch-action:manipulation}button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;vertical-align:middle}.hidden,[hidden]{display:none!important}.backdrop{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#221b25 0,transparent 65%),#0c0b0e;overflow:hidden}.group-photo{position:absolute;inset:0 0 0 46%;background:url('assets/background.jpg') center 35%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 35%);filter:grayscale(.8);opacity:.22;animation:reverie 18s ease-in-out infinite}.vinyl{position:absolute;left:-48vw;top:-45vw;width:125vw;height:125vw;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 3px,rgba(222,201,177,.035) 4px,transparent 5px 8px),conic-gradient(from 45deg,transparent 0deg,rgba(220,199,184,.11) 48deg,transparent 65deg,transparent 220deg,rgba(220,199,184,.08) 243deg,transparent 265deg);opacity:.8}.haze{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 85%,#30233455,transparent 38%),linear-gradient(0deg,#0c0b0e 0%,transparent 30%,#0c0b0e33 100%)}@keyframes reverie{0%,100%{opacity:.13;transform:scale(1)}50%{opacity:.28;transform:scale(1.035)}}
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41}header{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:28px 3.5vw;gap:20px}.brand{display:flex;gap:18px;align-items:center}.brand-mark{width:34px;height:44px;color:var(--gold)}.brand-mark path{fill:currentColor}.brand-title{font:clamp(22px,2.8vw,39px)/1.1 var(--serif);letter-spacing:1.2px;margin:0}.brand p{margin:8px 0 0;font:14px var(--serif);letter-spacing:3px;color:#c9bcb0}.toolbar{display:flex;gap:10px}.glass{background:linear-gradient(135deg,rgba(207,188,169,.15),rgba(255,255,255,.035) 50%,rgba(171,151,180,.13));border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff18,0 8px 28px #0003;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.tool{border-radius:30px;padding:11px 16px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:border-color .2s,background .2s}.tool:hover,.tool.active{border-color:#ddc7ab;background-color:#dec6ab15}.primary{border:1px solid #dcc3a5;border-radius:32px;padding:15px 34px;font-size:16px;background:linear-gradient(125deg,#dac7ab,#a58d7f 30%,#574b5f 80%);box-shadow:inset 0 1px 2px #ffefce88,0 0 24px #cbaa7430;color:#fff8ef;transition:transform .2s,box-shadow .2s}.primary:hover{transform:translateY(-2px);box-shadow:0 0 32px #d7ba7940}.secondary{border:1px solid var(--line);background:#ffffff08;border-radius:32px;padding:14px 24px;font-size:14px}.secondary:hover{border-color:var(--gold)}
+#welcome{position:relative;z-index:20;max-width:1320px;margin:auto;min-height:calc(100svh - 130px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:10px 5vw 65px;gap:5vw}.intro h1{font:clamp(42px,5.3vw,76px)/1.3 var(--serif);font-weight:400;margin:0 0 22px;letter-spacing:4px}.intro .lead{font-size:15px;line-height:2.1;color:#c2b8b9;max-width:460px;margin:0 0 30px}.question-label{display:block;color:#ddd1c3;font-size:13px;margin-bottom:12px}.question-wrap{position:relative;max-width:440px}.question-wrap input{width:100%;border:0;border-bottom:1px solid #d6c5b759;background:#ffffff03;color:var(--ink);border-radius:0;padding:14px 48px 14px 0;font-size:14px}.question-wrap input::placeholder{color:#8c848d}.char-count{position:absolute;right:0;bottom:14px;font-size:10px;color:#827883}.start-actions{display:flex;gap:12px;margin:28px 0 20px;flex-wrap:wrap}.small-note{font-size:12px;line-height:1.9;color:#988e97}.welcome-art{position:relative;min-height:440px;display:flex;justify-content:center;align-items:center}.welcome-art .decor-card{position:absolute;width:240px;height:350px;display:flex;align-items:center;padding:10px;border:1px solid #d8c3ab88;border-radius:15px;background:linear-gradient(135deg,#292228,#121115);box-shadow:0 20px 60px #0008,0 0 24px #cbb29a14;overflow:hidden}.decor-card img{width:100%;height:100%;object-fit:contain}.decor-card:nth-child(1){transform:rotate(-16deg) translateX(-110px);opacity:.45}.decor-card:nth-child(2){transform:rotate(15deg) translateX(105px);opacity:.55}.decor-card:nth-child(3){transform:rotate(-3deg);animation:float 6s ease-in-out infinite}.art-orbit{position:absolute;bottom:20px;left:-10%;width:120%;height:80px;border:1px solid #cbb29a33;border-radius:50%;box-shadow:0 0 40px #cbb29a0d}.art-caption{position:absolute;bottom:-20px;text-align:center;font:12px var(--serif);letter-spacing:4px;color:#b9a793}@keyframes float{50%{transform:translateY(-13px) rotate(-1deg)}}
+#table{position:relative;height:calc(100svh - 116px);min-height:550px;z-index:10}.slots{display:flex;justify-content:center;gap:24px;position:relative;z-index:12}.slot-wrap{text-align:center}.slot-label{font:16px var(--serif);letter-spacing:5px;margin:0 0 10px}.slot{width:82px;height:108px;border:1px dashed #d0bca959;border-radius:10px;background:linear-gradient(135deg,#ffffff08,transparent);display:flex;align-items:center;justify-content:center;color:#c6b197;font:18px var(--serif);overflow:hidden;box-shadow:inset 0 1px 0 #fff1}.slot img{width:100%;height:100%;object-fit:contain;background:#111}.slot.filled{border-style:solid;border-color:#dec6a2aa}.stage-heading{position:relative;text-align:center;z-index:11;margin:23px 0 0;pointer-events:none}.stage-heading h1{font:clamp(30px,4.2vw,60px)/1.3 var(--serif);letter-spacing:5px;font-weight:400;margin:0 0 12px}.stage-heading p{font:13px var(--serif);letter-spacing:3px;color:#b9acac;margin:0}.stage{position:absolute;left:4%;right:4%;top:32%;bottom:90px;min-height:240px;perspective:1400px;touch-action:pan-y}.stage-orbit{position:absolute;left:6%;right:6%;height:23%;bottom:9%;border:1px solid #dec1a02d;border-radius:50%;box-shadow:0 0 40px #ccb1960a;pointer-events:none}.card{position:absolute;width:clamp(124px,15vw,210px);height:clamp(186px,22.5vw,315px);top:50%;left:50%;padding:10px;border:1px solid #d7bfa48c;border-radius:13px;background:linear-gradient(145deg,#322931,#0d0c10 48%,#25212b);box-shadow:0 16px 34px #0009,0 0 18px #d5b58c18,inset 0 1px 0 #fff3;transform-origin:center;will-change:transform;transition:border-color .2s,box-shadow .2s;overflow:hidden}.card::after{content:"";position:absolute;inset:4px;border:1px solid #ecd4ac12;border-radius:10px;pointer-events:none}.card img{width:100%;height:100%;object-fit:contain;pointer-events:none}.card.hovered,.card:focus-visible{border-color:#ffdfad;box-shadow:0 0 30px #e5c49b66,0 0 60px #9472b144,inset 0 0 10px #ecd1ae30}.card .card-number{position:absolute;left:0;right:0;bottom:14px;font:10px var(--serif);letter-spacing:3px;color:#d1bea58c;pointer-events:none}.table-footer{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px;z-index:20}.table-footer .primary{min-width:150px}.counter{border-left:1px solid #d9c3a86b;padding-left:22px;font:14px var(--serif);letter-spacing:2px}.camera-status{position:fixed;bottom:27px;left:3.5vw;z-index:35;font-size:11px;color:#bdb3b5;max-width:28vw;line-height:1.7}.camera-status:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#a89c9e;margin-right:9px}.camera-status.live:before{background:#c8dbb5;box-shadow:0 0 7px #c8dbb5}.stage-help{position:fixed;bottom:31px;right:3.5vw;font-size:10px;letter-spacing:1px;color:#a89fa8;z-index:15}.camera-box{pointer-events:none;position:fixed;bottom:60px;left:3.5vw;z-index:35;width:144px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111;opacity:.65}.camera-box video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1)}.camera-box .camera-label{padding:5px 7px;font-size:10px;background:#15121a}
+.overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#09080cb8;backdrop-filter:blur(22px);padding:28px;overflow:auto}.reveal-layout{display:grid;grid-template-columns:minmax(240px,340px) minmax(260px,380px);gap:70px;align-items:center;max-width:1000px;width:100%}.flip-wrap{perspective:1400px;width:100%;aspect-ratio:2/3;max-height:70svh}.flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.flip-card.flipped{transform:rotateY(180deg)}.face{position:absolute;inset:0;border-radius:17px;backface-visibility:hidden;border:1px solid #dec6a6;padding:12px;background:linear-gradient(140deg,#30262f,#100e13);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px #c7a68530;overflow:hidden}.face img{width:100%;height:100%;object-fit:contain;border-radius:7px}.face.back{transform:rotateY(180deg);background:#f2f1ef}.face .fallback{padding:25px}.reveal-copy .eyeline{color:#c8b090;font-size:12px;letter-spacing:4px;margin-bottom:20px}.reveal-copy h2{font:46px/1.3 var(--serif);letter-spacing:4px;margin:0 0 10px;font-weight:400}.reveal-copy .english{font:15px var(--serif);letter-spacing:5px;color:#9e92a1;margin-bottom:22px}.reveal-copy p{font-size:14px;color:#c4b9c3;line-height:2}.reveal-copy .keywords{color:#e9d4b6;font-size:14px;letter-spacing:3px}.reveal-copy .primary{margin-top:20px}.reveal-copy .minor{display:block;margin-top:18px;background:none;border:0;font-size:12px;color:#aa9ca8;text-decoration:underline;text-underline-offset:5px}.album-frame{position:relative;aspect-ratio:1;width:100%;max-width:340px;padding:10px;box-shadow:0 0 70px #aa738d30,0 20px 70px #0009;border:1px solid #c7b3a4;border-radius:9px;background:#1e1a21;animation:appear .6s ease}.album-frame img{width:100%;height:100%;object-fit:contain;border-radius:3px}.album-frame:after{content:"";position:absolute;width:90%;height:90%;border-radius:50%;border:1px solid #b09c7a44;z-index:-1;top:5%;right:-12%;background:repeating-radial-gradient(circle,#19171b 0 3px,#242127 4px 5px);box-shadow:5px 0 20px #000a}@keyframes appear{from{opacity:0;transform:translateY(20px) scale(.92)}to{opacity:1;transform:none}}
+#blackout{background:#000;backdrop-filter:none;z-index:90;flex-direction:column;cursor:pointer}#blackout h2{font:clamp(23px,4vw,45px) var(--serif);color:#f8e2bf;letter-spacing:12px;text-shadow:0 0 24px #e6c28b;animation:reading 2.4s ease-in-out infinite;font-weight:400}#blackout p{position:absolute;bottom:8vh;font-size:12px;letter-spacing:3px;color:#95877a}@keyframes reading{50%{opacity:.45;text-shadow:0 0 40px #e6c28b}}body.cinema header,body.cinema .camera-box,body.cinema .camera-status,body.cinema .stage-help,body.cinema #cursor{visibility:hidden}#recallCard{position:fixed;width:220px;height:330px;left:calc(50% - 110px);top:calc(50% - 165px);z-index:96;background:#eee;border:1px solid #ecd4b5;border-radius:12px;padding:8px;box-shadow:0 0 70px #e9c99b66;overflow:hidden}#recallCard img{width:100%;height:100%;object-fit:contain}.flying-card{position:fixed;z-index:91;pointer-events:none;margin:0;box-shadow:0 0 50px #d2b08344}.flying-card img{width:100%;height:100%;object-fit:contain}
+#results{align-items:flex-start;padding:65px 28px 90px}.result-inner{max-width:1050px;width:100%;text-align:center}.result-inner h2{font:46px var(--serif);letter-spacing:5px;font-weight:400;margin:0 0 14px}.result-question{color:#bbaeaf;line-height:1.8;margin:0 0 30px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:left}.result-card{padding:15px;border-radius:16px}.result-card .position{font:16px var(--serif);letter-spacing:5px;color:var(--gold);margin:2px 0 16px}.result-images{display:flex;gap:8px;align-items:center;height:210px}.result-images img:first-child{width:57%;height:100%;object-fit:contain;background:#f1f0ee;border-radius:7px}.result-images img:last-child{width:40%;height:auto;border-radius:4px}.result-card h3{font:23px var(--serif);margin:20px 0 6px;letter-spacing:2px}.result-card .orientation{font-size:11px;color:#c3ac8a}.result-card p{font-size:13px;line-height:1.9;color:#c3b8c2}.reading-panel{margin:28px 0 22px;padding:22px 30px;border-radius:14px;text-align:left;font-size:14px;line-height:2;color:#c9bec5}.reading-panel p{margin:0 0 10px}.reading-panel .disclaimer{font-size:12px;color:#9f939d;margin:16px 0 0}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.help-panel{max-width:650px;width:100%;max-height:85svh;overflow:auto;padding:32px;border-radius:22px;background:#161219ed}.help-panel h2{font:28px var(--serif);font-weight:400;margin:0 0 24px}.help-row{display:flex;align-items:baseline;gap:22px;border-top:1px solid #dcc0a224;padding:13px 0;font-size:13px;line-height:1.8}.help-row b{white-space:nowrap;color:var(--gold);min-width:85px;font-weight:400}.help-row span{color:#bfb3bd}.help-panel label{font-size:13px;display:block;margin:18px 0}.help-panel select{margin-left:10px;border:1px solid var(--line);background:#201b23;padding:8px;color:var(--ink);border-radius:6px}.help-panel .small-note{margin:18px 0}.help-close{float:right;border:0;background:none;font-size:22px;color:#c5b6bf;line-height:1;padding:5px}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:120;max-width:min(520px,90vw);padding:13px 22px;border:1px solid #c6af9744;border-radius:30px;backdrop-filter:blur(25px);background:#27212be8;color:#e2d4e0;font-size:13px;line-height:1.7;box-shadow:0 8px 24px #0006;text-align:center}#cursor{position:fixed;width:46px;height:46px;left:0;top:0;pointer-events:none;z-index:115;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}#cursor svg{width:100%;height:100%;transform:rotate(-90deg)}#cursor circle{fill:none;stroke:#e4c6a4;stroke-width:2}#cursor .track{stroke:#e4c6a433}#cursor .progress{stroke-dasharray:126;stroke-dashoffset:126}#cursor:after{content:"";position:absolute;width:5px;height:5px;left:20px;top:20px;border-radius:50%;background:#fff4de;box-shadow:0 0 10px #e8d1a0}.gesture-hover{outline:2px solid var(--gold)!important;outline-offset:5px}#sr-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.image-failed{display:flex;align-items:center;justify-content:center;white-space:normal;color:var(--gold);font-size:14px;text-align:center;padding:18px;background:#201a24;border:1px solid var(--line);min-height:70px}
+@media(min-height:900px){.slot{width:100px;height:140px}.stage-heading{margin-top:30px}.stage{top:34%;bottom:100px}.card{width:220px;height:330px}}
+@media(max-width:1000px){header{padding:22px 4vw}.toolbar{gap:7px}.tool{padding:10px}.tool svg{display:none}.brand-title{font-size:26px}.brand p{font-size:11px;letter-spacing:2px}.brand-mark{width:27px}.brand{gap:12px}.welcome-art .decor-card{width:195px;height:295px}.stage-help{display:none}.camera-status{font-size:10px;max-width:25vw}.reveal-layout{gap:35px;padding:0 25px}.reveal-copy h2{font-size:36px}.result-images{height:170px}}
+@media(max-width:650px){body{overflow:auto}header{padding:20px 18px;align-items:flex-start;gap:14px;flex-direction:column}.brand-title{font-size:26px}.brand p{font-size:11px}.brand-mark{height:35px}.toolbar{width:100%;gap:6px}.tool{flex:1;font-size:11px;padding:10px 5px}.group-photo{inset:0;opacity:.12;mask-image:linear-gradient(0deg,transparent,#000)}.vinyl{width:220vw;height:220vw;left:-155vw;top:-50vw}#welcome{display:flex;flex-direction:column-reverse;min-height:auto;padding:10px 28px 70px;gap:28px}.welcome-art{min-height:250px;width:100%;margin-bottom:16px}.welcome-art .decor-card{width:145px;height:220px}.decor-card:nth-child(1){transform:rotate(-14deg) translateX(-70px)}.decor-card:nth-child(2){transform:rotate(14deg) translateX(70px)}.art-orbit{bottom:-5px;height:45px;left:0;width:100%}.art-caption{bottom:-30px;font-size:10px}.intro h1{font-size:38px;letter-spacing:3px;margin:0 0 14px}.intro .lead{font-size:13px;margin-bottom:20px}.start-actions{gap:10px}.primary{font-size:14px;padding:14px 23px}.secondary{font-size:13px;padding:13px 20px}.small-note{font-size:10px}.camera-status{bottom:12px;left:20px;max-width:75vw;z-index:35}.camera-box{left:20px;bottom:45px;width:92px}#table{height:calc(100svh - 146px);min-height:560px}.slots{gap:18px}.slot-label{font-size:13px;margin-bottom:8px}.slot{width:58px;height:76px}.stage-heading{margin-top:23px}.stage-heading h1{font-size:30px;letter-spacing:3px;margin-bottom:10px}.stage-heading p{font-size:10px;letter-spacing:1px}.stage{left:0;right:0;top:34%;bottom:100px;min-height:240px;overflow:hidden}.card{width:126px;height:189px;padding:6px;border-radius:9px}.card .card-number{font-size:8px;bottom:9px}.table-footer{bottom:57px;gap:16px}.counter{font-size:12px;padding-left:16px}.table-footer .primary{min-width:125px}.overlay{padding:20px}.reveal-layout{display:flex;flex-direction:column;gap:22px;padding:15px 10px;max-width:420px;margin:auto}.flip-wrap{width:180px;height:270px;flex:none}.album-frame{width:220px;flex:none}.reveal-copy{text-align:center}.reveal-copy .eyeline{font-size:10px;letter-spacing:3px;margin:0 0 10px}.reveal-copy h2{font-size:30px;margin-bottom:7px}.reveal-copy .english{font-size:11px;margin-bottom:12px}.reveal-copy p{font-size:12px;margin:7px 0}.reveal-copy .keywords{font-size:12px;letter-spacing:2px}.reveal-copy .primary{margin-top:13px}.reveal-copy .minor{margin:15px auto 0}#results{padding:35px 20px 60px}.result-inner h2{font-size:32px}.result-question{font-size:13px}.result-grid{grid-template-columns:1fr;gap:16px}.result-card{padding:19px}.result-images{height:220px}.result-images img:first-child{width:55%}.result-card h3{font-size:23px}.reading-panel{padding:20px;font-size:13px}.help-panel{padding:24px}.help-row{gap:10px;font-size:12px}.help-row b{min-width:70px}.help-panel select{max-width:155px}.help-panel h2{font-size:25px}.toast{bottom:55px;font-size:12px}#blackout h2{font-size:23px;letter-spacing:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.flip-card{transition-duration:.15s}.group-photo{opacity:.2}}
+
+/* Bencho-inspired interaction layer. Original layout and all content remain in place. */
+:root{--surface-soft:#242128;--stroke-soft:#ffffff14;--motion-glow:.42;--radius-control:24px}
+.brand .brand-title{font:clamp(22px,2.8vw,39px)/1.1 var(--serif);letter-spacing:1.2px;margin:0;color:var(--ink)}
+.tool,.primary,.secondary{position:relative;isolation:isolate;min-height:44px;transition:border-color .25s,box-shadow .25s,background-color .25s,scale .35s cubic-bezier(.2,.8,.2,1);will-change:translate}
+.tool:active,.primary:active,.secondary:active{scale:.95}
+.primary:hover{transform:none}
+.tool{border-color:#ead7c030;box-shadow:inset 0 1px 1px #ffffff12,0 3px 9px #0003}
+.tool.active{border-color:#e1c8aa88;box-shadow:inset 0 1px 3px #fff3,0 0 16px #c5b29818}
+.primary{background:linear-gradient(130deg,#cbbba4 0%,#a18b81 36%,#66556e 100%);border-color:#e1c8a97a;box-shadow:inset 0 1px 2px #ffefce88,inset 0 -2px 8px #31243855,0 7px 20px #0004,0 0 22px #cbaa7424}
+.glass{box-shadow:inset 0 1px 0 #ffffff13,inset 0 -1px 0 #0004,0 10px 28px #0003}
+.card{background:linear-gradient(145deg,#302833,#171319 48%,#27212c);border-color:#cfb79a77;box-shadow:0 18px 42px #0008,0 0 18px #d5b58c0d,inset 0 1px 0 #fff3}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--gx,50%) var(--gy,30%),#fff8df25,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+.card.hovered:before{opacity:var(--motion-glow)}
+.card.hovered{box-shadow:0 24px 50px #0009,0 0 26px #cfb09242,0 0 60px #9472b122,inset 0 1px 0 #fff4}
+.stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.stage.dragging{cursor:grabbing}.stage.dragging .card{cursor:grabbing}.stage img{-webkit-user-drag:none;user-select:none}
+.result-card{border-color:#d4c1ac20;box-shadow:inset 0 1px 0 #fff1,0 10px 35px #0003}
+.result-card,.album-frame{transition:border-color .3s,box-shadow .3s}.album-frame:hover{border-color:#dfc7b1;box-shadow:0 0 70px #aa738d36,0 25px 70px #0009}
+#particles{z-index:95}body.cinema .toast,body.cinema #motionLab{display:none!important}
+.help-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#motionLab{position:fixed;right:24px;top:120px;width:318px;max-height:calc(100svh - 140px);z-index:110;border:1px solid #d8c2ac32;border-radius:24px;background:#1c1921f5;backdrop-filter:blur(28px);box-shadow:inset 0 1px 0 #fff2,0 24px 90px #000a;overflow:hidden;color:#e9dfd7}
+.lab-head{padding:18px 19px 14px;display:flex;justify-content:space-between;align-items:center;touch-action:none;cursor:grab;user-select:none;border-bottom:1px solid #ffffff0b}.lab-head h2{font-size:15px;font-weight:500;letter-spacing:1px;margin:0}.lab-head p{font-size:10px;color:#9e919f;margin:5px 0 0}.lab-head button{border:0;background:#ffffff09;color:#b9acb9;border-radius:50%;width:30px;height:30px;font-size:20px;display:grid;place-items:center;line-height:1;cursor:pointer}
+.lab-scroll{padding:15px 18px 18px;overflow-y:auto;max-height:calc(100svh - 224px);overscroll-behavior:contain;scrollbar-width:thin}
+.lab-presets{display:flex;background:#0b090e66;padding:4px;border-radius:22px;gap:3px;margin-bottom:16px}.lab-presets button{flex:1;background:none;border:0;border-radius:18px;padding:8px 6px;font-size:12px;color:#b4a8b4;transition:background .25s,scale .25s}.lab-presets button.selected{background:#e0d5c5;color:#27212a;box-shadow:0 1px 4px #0004}.lab-presets button:active{scale:.94}
+.lab-param{display:block;position:relative;margin:9px 0;border-radius:11px;overflow:hidden;background:#ffffff08;height:44px}.lab-param:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--fill,50%);background:#d4c0ab16;pointer-events:none}.lab-param span{position:absolute;left:12px;top:14px;font-size:11px;pointer-events:none}.lab-param output{position:absolute;right:12px;top:14px;font:11px ui-monospace,Consolas,monospace;color:#d9c6b0;pointer-events:none}.lab-param input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.lab-param:focus-within{outline:2px solid #c8b191;outline-offset:2px}
+.lab-switch{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#c2b6bf;padding:8px 2px}.lab-switch input{appearance:none;width:32px;height:19px;border-radius:20px;background:#514855;position:relative;cursor:pointer;transition:background .25s;outline-offset:4px}.lab-switch input:before{content:"";position:absolute;width:13px;height:13px;left:3px;top:3px;border-radius:50%;background:#e7dcd1;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}.lab-switch input:checked{background:#b8a28b}.lab-switch input:checked:before{transform:translateX(13px);background:#fff5e8}
+.lab-playground{height:92px;position:relative;background:radial-gradient(ellipse at 50% 100%,#4a3c5144,transparent),#111016;border:1px solid #ffffff0b;border-radius:15px;margin:12px 0;touch-action:none;overflow:hidden}.lab-dot{position:absolute;width:6px;height:6px;background:#71606e;border-radius:50%;top:43px;pointer-events:none}.lab-dot:nth-child(1){left:15%}.lab-dot:nth-child(2){left:50%}.lab-dot:nth-child(3){left:85%}.lab-ball{position:absolute;top:28px;left:calc(50% - 17px);width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff4dc,#c6a68e 25%,#715568 60%,#342b47);border:1px solid #e1c3af88;box-shadow:inset -2px -4px 8px #30172c88,0 5px 16px #0008;cursor:grab;touch-action:none;transition:scale .25s;z-index:2}.lab-ball:active{scale:1.15 .87;cursor:grabbing}.lab-instruction{margin:0;color:#a296a4;font-size:10px;line-height:1.7}.lab-state{font:10px/1.8 ui-monospace,Consolas,monospace;display:flex;justify-content:space-between;color:#a99aab;border-top:1px solid #fff1;padding-top:10px;margin-top:12px}.lab-bottom{display:flex;gap:7px;margin-top:11px}.lab-bottom button{flex:1;border:1px solid #dfc8b025;background:#ffffff04;border-radius:17px;min-height:34px;color:#bfb1bc;font-size:10px}.lab-bottom button:hover{background:#ffffff0c}.lab-note{color:#8e8291;font-size:9px;line-height:1.8;margin:10px 0 0}
+@media(max-width:650px){.brand .brand-title{font-size:26px}.tool{min-height:44px}#question{font-size:16px}.camera-status.welcome-status{display:none}.help-close{min-width:44px;min-height:44px}.help-actions .secondary{font-size:12px}#motionLab{width:min(318px,calc(100vw - 24px));top:auto;bottom:18px;right:12px;max-height:calc(100svh - 30px)}.lab-scroll{max-height:calc(100svh - 110px)}.lab-head button{width:36px;height:36px}.lab-bottom button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.tool,.primary,.secondary{translate:none!important;transition:none}.card:before{display:none}}
+
+body.playing #table{height:calc(100svh - var(--header-size,116px));min-height:500px}
+</style></head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="group-photo"></div><div class="vinyl"></div><div class="haze"></div></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<header><div class="brand"><svg class="brand-mark" viewBox="0 0 40 48" aria-hidden="true"><path d="M3 3 17 11V45L3 37ZM37 3 23 11V45L37 37Z"/></svg><div><p class="brand-title">BTS · ARIRANG</p><p>七张卡牌，与你相遇</p></div></div><nav class="toolbar" aria-label="互动设置"><button id="controlToggle" class="tool glass" data-gesture><svg viewBox="0 0 24 24"><path d="m5 3 14 11-7 1-3 6Z"/></svg><span>鼠标模式</span></button><button id="filmToggle" class="tool glass" aria-pressed="false" data-gesture><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>拍摄模式</span></button><button id="fullscreen" class="tool glass" data-gesture><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><span>全屏</span></button><button id="helpOpen" class="tool glass" data-gesture><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8a3 3 0 0 1 6 1c0 2-3 2-3 5m0 2v1"/></svg><span>帮助</span></button></nav></header>
+<main>
+<section id="welcome"><div class="intro"><h1>让直觉，<br>带你相遇。</h1><p class="lead">七位成员，七份心意。<br>在缓缓转动的卡牌之间，拾起属于你的过去、现在与未来。</p><label class="question-label" for="question">此刻，你心里想着什么？</label><div class="question-wrap"><input id="question" maxlength="40" autocomplete="off" placeholder="写下疑惑，或只在心里默念"><span class="char-count"><span id="charCount">0</span>/40</span></div><div class="start-actions"><button id="startGesture" class="primary">开启手势体验</button><button id="startMouse" class="secondary">鼠标开始</button></div><p class="small-note">手势体验需要摄像头授权，画面仅在本机识别。<br>也可使用鼠标、触屏或键盘完成全部流程。</p></div><div class="welcome-art" aria-hidden="true"><div class="art-orbit"></div><div class="decor-card"><img src="assets/cover.jpg" alt=""></div><div class="decor-card"><img src="assets/cover.jpg" alt=""></div><div class="decor-card"><img src="assets/cover.jpg" alt=""></div><div class="art-caption">BTS · ARIRANG</div></div></section>
+<section id="table" hidden aria-label="三张牌阵"><div class="slots"><div class="slot-wrap"><p class="slot-label">过去</p><div class="slot" id="slot0" aria-label="过去：未抽取">✦</div></div><div class="slot-wrap"><p class="slot-label">现在</p><div class="slot" id="slot1" aria-label="现在：未抽取">✦</div></div><div class="slot-wrap"><p class="slot-label">未来</p><div class="slot" id="slot2" aria-label="未来：未抽取">✦</div></div></div><div class="stage-heading"><h1 id="stageTitle">让直觉，选一张。</h1><p id="stageHint">轻移鼠标 · 点击抽牌 · 拖动或滚轮转动牌阵</p></div><div class="stage" id="stage" aria-label="七张 BTS 卡牌"><div class="stage-orbit" aria-hidden="true"></div></div><div class="table-footer"><button id="shuffle" class="primary" data-gesture>洗牌</button><div class="counter" id="counter">已抽 0 / 3</div></div></section>
+</main>
+<div class="camera-status" id="cameraStatus" role="status">摄像头未启用</div><div class="stage-help">指向选择 · 张手洗牌 · 握拳停止</div><div class="camera-box" id="cameraBox" hidden><video id="camera" autoplay muted playsinline></video><div class="camera-label">仅在本机识别 · 右手</div></div>
+<section id="reveal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="revealName" hidden><div class="reveal-layout"><div class="flip-wrap" id="flipWrap"><div class="flip-card" id="flipCard"><div class="face"><img src="assets/cover.jpg" alt="共用正面：BTS ARIRANG 团体封面"></div><div class="face back"><img id="memberImage" alt="成员背面"></div></div></div><div class="album-frame" id="albumFrame" hidden><img id="albumImage" alt="对应成员的专辑彩蛋"></div><div class="reveal-copy"><div class="eyeline" id="revealEyeline">过去 · 来路底色</div><h2 id="revealName">一场相遇</h2><div class="english" id="revealEnglish">BTS · ARIRANG</div><div class="keywords" id="revealKeywords">给直觉一点时间</div><p id="revealText">翻开卡牌，让这一份心意与你相遇。</p><button id="revealAction" class="primary" data-gesture>翻开成员面</button><button id="flipAgain" class="minor" data-gesture hidden>再看一次正面</button></div></div></section>
+<section id="blackout" class="overlay" role="dialog" aria-modal="true" aria-label="拍摄黑屏，等待召回卡牌" hidden><h2>卡 牌 读 取 中<span>…</span></h2><p id="recallHint">点击屏幕 · 召回卡牌</p></section><div id="recallCard" hidden><img id="recallImage" alt="召回中的成员卡牌"></div>
+<section id="results" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resultsTitle" hidden><div class="result-inner"><h2 id="resultsTitle">属于你的三次相遇</h2><p class="result-question" id="resultQuestion"></p><div class="result-grid" id="resultGrid"></div><div class="reading-panel glass" id="readingPanel"></div><div class="result-actions"><button id="restart" class="primary" data-gesture>重新相遇</button><button id="saveReading" class="secondary" data-gesture>保存本次心意</button></div></div></section>
+<section id="help" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden><div class="help-panel glass"><button id="helpClose" class="help-close" aria-label="关闭帮助" data-gesture>×</button><h2 id="helpTitle">跟随你的直觉</h2><div class="help-row"><b>指向 / 捏合</b><span>右手食指指向卡牌或按钮，停留约 1 秒；拇指与食指捏合可立即确认。</span></div><div class="help-row"><b>张掌 / 握拳</b><span>手掌正对摄像头张开 0.6 秒开始洗牌，握拳 0.4 秒停止。每次触发后冷却 1 秒。</span></div><div class="help-row"><b>左右移动</b><span>在牌阵空白处移动手掌可以缓缓转动牌阵；指中卡牌时会减速，方便选取。</span></div><div class="help-row"><b>鼠标 / 触屏</b><span>点击抽牌，拖动或滚轮转动。Tab 选择控件，Enter 确认。空格可洗牌 / 停止，Esc 退出帮助或召回黑屏卡牌。</span></div><div class="help-row"><b>专辑彩蛋</b><span>先看统一正面，再翻开成员面，随后揭晓对应专辑彩蛋，最后归入过去 / 现在 / 未来。</span></div><div class="help-row"><b>互动配乐</b><span>进入体验播放开场；选牌、揭晓专辑和查看结果切换对应片段。滚动、拖拽、洗牌和翻面只在下一拍给出光晕反馈，不反复跳歌。音乐暂停后，页面操作不会擅自恢复；点击右下角按钮可继续。</span></div><div class="help-row"><b>拍摄模式</b><span>选牌后飞出并进入纯黑等待；把右手掌正对镜头约 0.2 秒，触发星尘召回。归位后仍可看成员面和彩蛋。</span></div><label>右手识别校准<select id="handLabel"><option value="Left">标准镜像（默认）</option><option value="Right">交换左右标签</option></select></label><label><input id="previewToggle" type="checkbox" checked> 显示摄像头小预览</label><p class="small-note">若右手一直无法识别、左手却能控制，请交换标签。手掌平摊时保持黑屏，掌面正对摄像头才召回。关闭手势模式会释放摄像头。<br><br>本作使用你提供的 BTS 图片；心意文案为本作品创作，不是成员本人观点或传统塔罗牌义。正 / 逆位只影响文案，人物照片保持正向。<br>拍摄模式为后期合成预留衔接；现实手上悬浮的卡牌需用你另拍的原始视频制作。</p><div class="help-actions"><button id="helpDone" class="primary" data-gesture>明白了</button><button id="labOpen" class="secondary" data-gesture>打开交互调试台</button></div></div></section>
+
+<aside id="motionLab" aria-label="交互调试台" hidden>
+ <div class="lab-head" id="labHandle"><div><h2>交互调试台</h2><p>实时调整 · 自动保存在此浏览器</p></div><button id="labClose" aria-label="关闭交互调试台">×</button></div>
+ <div class="lab-scroll"><div class="lab-presets" aria-label="手感预设"><button data-preset="soft" class="selected">柔和</button><button data-preset="direct">跟手</button><button data-preset="light">轻量</button></div>
+ <div id="labParams"></div><label class="lab-switch">释放后吸附到卡位<input id="snapEnabled" type="checkbox" checked></label><label class="lab-switch">指针磁吸与卡片倾斜<input id="magnetEnabled" type="checkbox" checked></label>
+ <div class="lab-playground" id="labPad"><i class="lab-dot"></i><i class="lab-dot"></i><i class="lab-dot"></i><button class="lab-ball" id="labBall" aria-label="拖动测试磁吸，左右方向键移动"></button></div><p class="lab-instruction">拖动圆球体验吸附；回到牌阵拖动，实时感受当前参数。</p>
+ <div class="lab-state"><span id="labState">待操作</span><span id="labMetrics">0.00 rad</span></div>
+ <div class="lab-bottom"><button id="labReset">恢复默认</button><button id="labExport">导出参数</button><button id="labImport">导入参数</button></div><input id="labFile" type="file" accept="application/json,.json" hidden>
+ <p class="lab-note">参考 Bencho 的交互组件思路，本作独立实现。D 键开关调试台。系统开启“减少动态效果”时会优先减弱动画。</p></div>
+</aside>
+
+<div id="cursor" aria-hidden="true"><svg viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="20"/><circle class="progress" cx="23" cy="23" r="20"/></svg></div><div id="toast" class="toast" role="status" hidden></div><div id="sr-status" role="status" aria-live="polite"></div>
+<script>
+/* BTSGesture — local MediaPipe Hands adapter. Inline this file after the page markup.
+ * Version pinned at @mediapipe/hands 0.4.1675469240; see vendor/hands/LICENSE.
+ * onStatus receives a Chinese string. onError receives an Error.
+ * pinchStrength is thumb/index distance divided by wrist/middle-MCP distance;
+ * smaller means more closed. landmarks retain unmirrored model coordinates.
+ * The facing/pose thresholds are interaction heuristics, not anatomical guarantees.
+ */
+(function () {
+  'use strict';
+  const BASE = new URL('https://liuyibin.online/vendor/hands/').href;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const abortError = () => Object.assign(new Error('手势启动已取消'), { name: 'AbortError' });
+  let scriptPromise;
+
+  function within(promise, ms, message) {
+    let timer;
+    const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), ms); });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+  }
+  function loadHands() {
+    if (typeof window.Hands === 'function') return Promise.resolve();
+    if (scriptPromise) return scriptPromise;
+    scriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = BASE + 'hands.js';
+      script.async = true;
+      script.onload = () => typeof window.Hands === 'function' ? resolve() : reject(new Error('本地手势组件未正确载入'));
+      script.onerror = () => { script.remove(); reject(new Error('无法载入本地手势组件，请使用“一键启动”并保留 vendor 文件夹')); };
+      document.head.appendChild(script);
+    }).catch(error => { scriptPromise = null; throw error; });
+    return scriptPromise;
+  }
+
+  class BTSGesture {
+    constructor({ onFrame = () => {}, onStatus = () => {}, onError = () => {} } = {}) {
+      this.onFrame = onFrame;
+      this.onStatus = onStatus;
+      this.onError = onError;
+      this.handLabel = 'Left'; // Raw camera frames are not mirrored; legacy Hands assumes selfies.
+      this._session = null;
+      this._serial = 0;
+      this._smooth = null;
+      this._pinched = false;
+    }
+
+    setHandLabel(label) {
+      if (label !== 'Left' && label !== 'Right') throw new Error('handLabel must be Left or Right');
+      this.handLabel = label;
+      this._smooth = null;
+      this._pinched = false;
+      return this;
+    }
+
+    async start(video) {
+      this.stop();
+      const session = { id: ++this._serial, active: true, stream: null, hands: null, video, timer: null, operation: null };
+      this._session = session;
+      const isCurrent = () => session.active && this._session === session;
+      try {
+        if (!video || !(video instanceof HTMLVideoElement)) throw new Error('未找到摄像头预览');
+        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+          throw new Error('摄像头需要安全的本地网址，请使用“一键启动”打开网页');
+        }
+        this.onStatus('正在请求摄像头权限…');
+        // If a permission request resolves after cancellation/timeout, release it immediately.
+        const cameraRequest = navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30, max: 30 } },
+          audio: false
+        }).then(stream => {
+          if (!isCurrent()) { stream.getTracks().forEach(track => track.stop()); throw abortError(); }
+          session.stream = stream;
+          return stream;
+        });
+        const stream = await within(cameraRequest, 30000, '摄像头授权等待超时，请允许摄像头后重试');
+        if (!isCurrent()) throw abortError();
+        stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => {
+          if (isCurrent()) { this.stop(); this.onError(new Error('摄像头连接已中断，已返回鼠标模式')); }
+        }, { once: true }));
+        video.muted = true;
+        video.playsInline = true;
+        video.srcObject = stream;
+        await within(video.play(), 10000, '摄像头画面无法播放，请检查设备是否被其他应用占用');
+        if (!isCurrent()) throw abortError();
+        this.onStatus('正在载入本地手势模型…');
+        await within(loadHands(), 15000, '本地手势组件载入超时，请刷新页面重试');
+        if (!isCurrent()) throw abortError();
+        const hands = new window.Hands({ locateFile: file => BASE + file });
+        session.hands = hands;
+        hands.setOptions({
+          maxNumHands: 2, modelComplexity: 0, selfieMode: false,
+          minDetectionConfidence: 0.65, minTrackingConfidence: 0.65
+        });
+        hands.onResults(results => { if (isCurrent()) this._results(results, video); });
+        session.operation = hands.initialize();
+        await within(session.operation, 25000, '手势模型启动超时，请检查本地文件或更换 Chrome / Edge');
+        if (!isCurrent()) throw abortError();
+        this.onStatus('请把右手举到摄像头前');
+        const tick = async () => {
+          if (!isCurrent()) return;
+          const began = performance.now();
+          try {
+            if (video.readyState >= 2 && video.videoWidth > 0) {
+              session.operation = hands.send({ image: video });
+              await within(session.operation, 15000, '手势识别暂时失去响应，请重新开启手势模式');
+            }
+          } catch (error) {
+            if (isCurrent()) { this.stop(); this.onError(this._friendly(error)); }
+            return;
+          }
+          if (isCurrent()) session.timer = setTimeout(tick, Math.max(0, 40 - (performance.now() - began)));
+        };
+        tick();
+        return true;
+      } catch (error) {
+        if (!isCurrent() || error.name === 'AbortError') return false;
+        this.stop();
+        this.onError(this._friendly(error));
+        return false;
+      }
+    }
+
+    stop() {
+      const session = this._session;
+      this._session = null;
+      this._smooth = null;
+      this._pinched = false;
+      if (session) {
+        session.active = false;
+        clearTimeout(session.timer);
+        session.stream?.getTracks().forEach(track => track.stop());
+        if (session.video && session.video.srcObject === session.stream) {
+          session.video.pause();
+          session.video.srcObject = null;
+        }
+        // Closing an Emscripten graph while send/initialize is running can race.
+        const pending = session.operation || Promise.resolve();
+        Promise.resolve(pending).catch(() => {}).then(() => session.hands?.close()).catch(() => {});
+      }
+      this.onFrame({ present: false, x: 0.5, y: 0.5, pose: 'other', palmFacing: false, pinch: false, pinchStrength: 1, landmarks: [] });
+    }
+
+    _friendly(error) {
+      const descriptions = {
+        NotAllowedError: '摄像头权限未获允许，已返回鼠标模式；可在地址栏授权后重试',
+        NotFoundError: '没有检测到摄像头，已返回鼠标模式',
+        NotReadableError: '摄像头被其他程序占用或无法读取，已返回鼠标模式',
+        OverconstrainedError: '摄像头不支持当前设置，已返回鼠标模式',
+        SecurityError: '浏览器阻止了摄像头访问，请使用本地启动入口'
+      };
+      return Object.assign(new Error(descriptions[error.name] || error.message || '手势识别不可用，已返回鼠标模式'), { cause: error });
+    }
+
+    _results(results, video) {
+      const labels = results.multiHandedness || [];
+      const handIndex = labels.findIndex(item => (item.label || item.classification?.[0]?.label) === this.handLabel);
+      const lm = handIndex >= 0 ? results.multiHandLandmarks?.[handIndex] : null;
+      if (!lm || lm.length < 21) {
+        this._smooth = null;
+        this._pinched = false;
+        this.onFrame({ present: false, x: 0.5, y: 0.5, pose: 'other', palmFacing: false, pinch: false, pinchStrength: 1, landmarks: [] });
+        return;
+      }
+      const aspect = (video.videoWidth || 640) / (video.videoHeight || 480);
+      const distance = (a, b) => Math.hypot((lm[a].x - lm[b].x) * aspect, lm[a].y - lm[b].y);
+      const palmSize = Math.max(distance(0, 9), 0.025);
+      const angle = (a, b, c) => {
+        const ux = (lm[a].x - lm[b].x) * aspect, uy = lm[a].y - lm[b].y;
+        const vx = (lm[c].x - lm[b].x) * aspect, vy = lm[c].y - lm[b].y;
+        return Math.acos(clamp((ux * vx + uy * vy) / Math.max(1e-6, Math.hypot(ux, uy) * Math.hypot(vx, vy)), -1, 1));
+      };
+      const extended = [[5, 6, 8], [9, 10, 12], [13, 14, 16], [17, 18, 20]].map(([base, joint, tip]) =>
+        distance(0, tip) > distance(0, joint) * 1.12 && angle(base, joint, tip) > 2.25
+      );
+      const thumbExtended = distance(4, 17) > distance(3, 17) * 1.12 && angle(2, 3, 4) > 2.2;
+      const widthRatio = distance(5, 17) / palmSize;
+      const upright = lm[9].y < lm[0].y - palmSize * 0.12 && lm[12].y < lm[0].y - palmSize * 0.65;
+      const palmFacing = widthRatio > 0.65 && upright;
+      const pinchStrength = distance(4, 8) / palmSize;
+      this._pinched = pinchStrength < (this._pinched ? 0.44 : 0.30);
+      const fingerCount = extended.filter(Boolean).length;
+      const closedFist = fingerCount === 0 && distance(0, 8) < distance(0, 5) * 1.1 && distance(0, 12) < palmSize * 1.1;
+      let pose = 'other';
+      if (fingerCount === 4 && thumbExtended && palmFacing) pose = 'open';
+      else if (extended[0] && !extended[1] && !extended[2] && !extended[3]) pose = 'point';
+      else if (closedFist) { pose = 'fist'; this._pinched = false; }
+      const raw = { x: clamp(1 - lm[8].x, 0, 1), y: clamp(lm[8].y, 0, 1) };
+      if (!this._smooth) this._smooth = raw;
+      else {
+        this._smooth.x += (raw.x - this._smooth.x) * 0.25;
+        this._smooth.y += (raw.y - this._smooth.y) * 0.25;
+      }
+      this.onFrame({
+        present: true, x: this._smooth.x, y: this._smooth.y,
+        pose, palmFacing, pinch: this._pinched, pinchStrength, landmarks: lm
+      });
+    }
+  }
+  window.BTSGesture = BTSGesture;
+})();
+
+</script>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MEMBERS=[
+{id:1,name:'金南俊',en:'RM',theme:'思考 · 方向 · 生长',up:'给自己一点安静的时间，把模糊的念头写下来。你不必立刻拥有所有答案，先辨认真正重要的方向。',down:'暂时放下对每一步的反复推演。允许不确定存在，做一件很小、却能落地的事。'},
+{id:2,name:'金硕珍',en:'JIN',theme:'明朗 · 温柔 · 自洽',up:'把快乐放回日常的小事里。愿你在照顾别人之前，也记得认真接住自己的需要。',down:'不用时时表现得轻松。允许疲惫被看见，给自己一次不必证明什么的休息。'},
+{id:3,name:'金泰亨',en:'V',theme:'感受 · 留白 · 灵感',up:'留一点空白给偶然。一次散步、一张照片，或一段安静的旋律，都可能带来新的视角。',down:'当感受太满，先不用急着解释。慢一点，让情绪沉淀，再决定要把心意交给哪里。'},
+{id:4,name:'闵玧其',en:'SUGA',theme:'沉静 · 真诚 · 韧性',up:'不必让每一份努力都被看见。守住自己的节奏，今天稳稳完成的一小步，也很有分量。',down:'坚持不等于独自硬撑。给压力找一个出口，接纳帮助，然后再续上自己的节奏。'},
+{id:5,name:'朴智旻',en:'JIMIN',theme:'细腻 · 连接 · 勇气',up:'温柔与勇敢可以同时存在。认真表达一次在意，也给对方靠近你的机会。',down:'别把所有人的期待都放在肩上。先辨认自己的边界，让体贴也留一份给自己。'},
+{id:6,name:'田柾国',en:'JUNG KOOK',theme:'热爱 · 行动 · 可能',up:'把那件一直想尝试的事，拆成今天就能开始的一步。热爱会在行动中慢慢长出形状。',down:'无需一次就把事情做到完美。放低起步的门槛，练习和休息都是向前的一部分。'},
+{id:7,name:'郑号锡',en:'J-HOPE',theme:'希望 · 节奏 · 光亮',up:'先找到让你恢复能量的小事。用自己的节奏行动，也让这份明亮照进身边的关系。',down:'偶尔没有力气，也不代表失去了希望。把步子放缓，给自己一点重新充电的空间。'}
+];
+const POS=['过去','现在','未来'],SUB=['来路底色','当下课题','走向提示'];
+const state={phase:'welcome',mode:'mouse',film:false,drawn:[],pool:[],current:null,angle:0,speed:.055,impulse:0,shuffling:false,question:'',busy:false,overlay:null};
+let cards=[],hovered=null,drag=null,suppressClickUntil=0,gesture=null,modeRequest=0,toastTimer=0,focusReturn=null;
+let activatedTarget=null;
+let hand={present:false},lastGestureAt=0,poseSince=0,previousPose='',dwellTarget=null,dwellSince=0,pinchWas=false,lastHandX=null,lastHandTime=0,frameTime=performance.now(),lastShuffle=0;
+const asset=(type,id)=>`assets/${type}-${id}.jpg`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function announce(t){$('sr-status').textContent=t;}
+function toast(t){clearTimeout(toastTimer);$('toast').textContent=t;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,5000);}
+function safeImage(img){img.addEventListener('error',()=>{const fallback=document.createElement('div');fallback.className='image-failed';fallback.textContent=img.alt||'图片暂未载入';img.replaceWith(fallback);},{once:true});}
+document.querySelectorAll('img').forEach(safeImage);
+function imageNode(src,alt){const img=document.createElement('img');img.src=src;img.alt=alt;safeImage(img);return img;}
+function modalInert(){const open=state.overlay||(['reveal','album','flipping','blackout','recalling','result'].includes(state.phase)?state.phase:null);document.querySelector('header').inert=!!open;document.querySelector('main').inert=!!open;}
+function showHelp(){if(state.busy)return;focusReturn=document.activeElement;state.overlay='help';$('help').hidden=false;modalInert();$('helpClose').focus();resetDwell();}
+function closeHelp(){state.overlay=null;$('help').hidden=true;modalInert();focusReturn?.focus();resetDwell();}
+function updateModeUI(){const on=state.mode==='gesture';$('controlToggle').querySelector('span').textContent=on?'手势模式':'鼠标模式';$('controlToggle').classList.toggle('active',on);$('cameraBox').hidden=!on||!$('previewToggle').checked;$('cameraStatus').classList.toggle('live',on);$('cameraStatus').classList.toggle('welcome-status',state.phase==='welcome');$('stageHint').textContent=on?'移动指尖 · 停留抽牌 · 张手洗牌':'轻移鼠标 · 点击抽牌 · 拖动或滚轮转动牌阵';$('recallHint').hidden=on;}
+async function setMode(mode){const request=++modeRequest;resetDwell();hand={present:false};lastHandX=null;if(mode==='mouse'){$('controlToggle').disabled=false;gesture?.stop();state.mode='mouse';$('cameraStatus').textContent='鼠标模式 · 摄像头已关闭';updateModeUI();return;}
+ $('controlToggle').disabled=true;$('cameraStatus').textContent='正在启动摄像头…';try{
+ if(!window.BTSGesture)throw new Error('手势组件未载入，请使用鼠标体验。');
+ gesture??=new window.BTSGesture({onFrame:data=>{hand=data;if(!data.present){lastHandX=null;resetDwell();}},onStatus:t=>{$('cameraStatus').textContent=t;},onError:err=>{if(state.mode==='gesture'){toast(err.message||'摄像头不可用，已切回鼠标');setMode('mouse');}}});
+ gesture.setHandLabel($('handLabel').value);const ok=await gesture.start($('camera'));if(request!==modeRequest)return;if(!ok)throw new Error('摄像头或识别模型未就绪，已切换为鼠标模式。');state.mode='gesture';$('cameraStatus').textContent='请把右手举到摄像头前';toast('右手食指指向卡牌，停留 1 秒或捏合确认');
+ }catch(e){if(request!==modeRequest)return;gesture?.stop();state.mode='mouse';$('cameraStatus').textContent='鼠标模式 · 摄像头未启用';toast(e.message||'摄像头不可用，鼠标仍可完整体验');}finally{if(request===modeRequest){$('controlToggle').disabled=false;updateModeUI();}}}
+function musicAction(action){document.dispatchEvent(new CustomEvent('bts:music-action',{detail:{action}}));}
+function start(mode){document.body.classList.add('playing');window.scrollTo(0,0);state.question=$('question').value.trim().slice(0,40);$('welcome').hidden=true;$('table').hidden=false;resetRound();setMode(mode);}
+function resetRound(){musicAction('entry');state.drawn=[];state.pool=shuffle([...MEMBERS]);state.current=null;state.phase='table';state.shuffling=false;state.busy=false;state.angle=0;state.impulse=0;snapTarget=null;pauseUntil=0;$('cameraStatus').classList.remove('welcome-status');$('results').hidden=true;$('reveal').hidden=true;$('blackout').hidden=true;document.body.classList.remove('cinema');$('shuffle').textContent='洗牌';$('counter').textContent='已抽 0 / 3';$('stageTitle').textContent='让直觉，选一张。';POS.forEach((p,i)=>{const s=$('slot'+i);s.replaceChildren(document.createTextNode('✦'));s.classList.remove('filled');s.setAttribute('aria-label',p+'：未抽取');});buildCards();modalInert();resetDwell();announce('新的牌阵已就绪');}
+function buildCards(){cards.forEach(c=>c.el.remove());cards=state.pool.map((member,i)=>{const el=document.createElement('button');el.className='card';el.dataset.card='true';el.dataset.gesture='';el.setAttribute('aria-label',`未揭晓的卡牌 ${i+1}，点击抽取`);el.append(imageNode('assets/cover.jpg','BTS ARIRANG 共用正面'));const num=document.createElement('span');num.className='card-number';num.textContent='BTS · ARIRANG';el.append(num);$('stage').append(el);const c={el,member,scale:1,index:i,mx:0,my:0,rx:0,ry:0};el.addEventListener('mouseenter',()=>{if(state.phase==='table'&&!drag)hovered=el;});el.addEventListener('mouseleave',()=>{if(hovered===el)hovered=null;});el.addEventListener('focus',()=>hovered=el);el.addEventListener('blur',()=>{if(hovered===el)hovered=null;});el.addEventListener('click',()=>{if(performance.now()>suppressClickUntil)selectCard(c);});return c;});hovered=null;}
+function shuffleToggle(force){if(state.phase!=='table'||state.overlay)return;snapTarget=null;state.shuffling=force??!state.shuffling;if(state.shuffling){musicAction('shuffle');shuffleHidden();hovered=null;resetDwell();}$('shuffle').textContent=state.shuffling?'停止':'洗牌';$('stageTitle').textContent=state.shuffling?'让心意，自由流转。':'让直觉，选一张。';announce(state.shuffling?'正在洗牌':'已停止洗牌');}
+function shuffleHidden(){const members=shuffle(cards.map(c=>c.member));cards.forEach((c,i)=>c.member=members[i]);}
+async function selectCard(c){if(state.phase!=='table'||state.busy||state.overlay)return;musicAction('preview');snapTarget=null;state.impulse=0;state.busy=true;state.phase='flying';state.shuffling=false;$('shuffle').textContent='洗牌';state.current={...c.member,reversed:Math.random()<.5,slot:state.drawn.length,slotted:false};state.pool=state.pool.filter(m=>m.id!==c.member.id);resetDwell();hovered=null;const rect=c.el.getBoundingClientRect();const clone=c.el.cloneNode(true);clone.removeAttribute('data-gesture');clone.className='face flying-card';Object.assign(clone.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});document.body.append(clone);c.el.style.visibility='hidden';burst(rect.x+rect.width/2,rect.y+rect.height/2,85);const anim=clone.animate([{transform:'none',opacity:1},{transform:state.film?'translateY(-80px) scale(2.9)':'translateY(-30px) scale(1.35)',opacity:0}],{duration:reduced?120:720,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'});await anim.finished.catch(()=>{});clone.remove();buildCards();
+ if(state.film){state.phase='blackout';state.busy=false;$('blackout').hidden=false;document.body.classList.add('cinema');$('recallHint').hidden=state.mode==='gesture';modalInert();poseSince=performance.now();previousPose='';lastGestureAt=performance.now()-1000;announce('拍摄黑屏等待召回');}else{showReveal(false);}}
+function showReveal(skipCover){state.phase='reveal';state.busy=false;$('blackout').hidden=true;document.body.classList.remove('cinema');$('reveal').hidden=false;$('flipWrap').hidden=false;$('albumFrame').hidden=true;$('flipCard').classList.toggle('flipped',skipCover);$('memberImage').src=asset('member',state.current.id);$('memberImage').alt=state.current.name+'，成员背面';$('albumImage').src=asset('album',state.current.id);$('albumImage').alt=state.current.name+'，专辑彩蛋';state.current.hasFlipped=skipCover;$('flipAgain').hidden=!skipCover;updateRevealCopy();modalInert();$('revealAction').focus();resetDwell();}
+function updateRevealCopy(){const c=state.current;const seen=c.hasFlipped;$('revealEyeline').textContent=POS[c.slot]+' · '+SUB[c.slot];$('revealName').textContent=seen?c.name:'一场相遇';$('revealEnglish').textContent=seen?c.en+' · '+(c.reversed?'逆位':'正位'):'BTS · ARIRANG';$('revealKeywords').textContent=seen?c.theme:'给直觉一点时间';$('revealText').textContent=seen?(c.reversed?c.down:c.up):'你选中的心意，藏在卡牌的另一面。';$('revealAction').textContent=seen?'揭晓专辑彩蛋':'翻开成员面';$('flipAgain').textContent=$('flipCard').classList.contains('flipped')?'再看一次正面':'返回成员面';}
+async function revealAction(){if(state.busy||state.overlay)return;const c=state.current;if(state.phase==='album'){await finishCard();return;}if(state.phase!=='reveal')return;if(!c.hasFlipped){musicAction('flip');state.busy=true;state.phase='flipping';$('revealAction').disabled=true;$('flipCard').classList.add('flipped');await wait(reduced?160:1000);c.hasFlipped=true;state.phase='reveal';state.busy=false;$('revealAction').disabled=false;$('flipAgain').hidden=false;updateRevealCopy();burst(innerWidth*.4,innerHeight*.5,45);resetDwell();announce('翻开成员面：'+c.name);}else{musicAction('album');state.phase='album';$('flipWrap').hidden=true;$('albumFrame').hidden=false;$('flipAgain').hidden=true;$('revealEyeline').textContent='专辑彩蛋 · 已解锁';$('revealName').textContent=c.name;$('revealEnglish').textContent='ARIRANG · '+c.en;$('revealKeywords').textContent='这一份心意，属于此刻';$('revealText').textContent='为这次相遇留一张专属封面。愿你把今天的小小心意，带进接下来的日常。';$('revealAction').textContent=c.slot===2?'收下心意 · 查看结果':'收下心意 · 继续抽牌';burst(innerWidth*.42,innerHeight*.45,150);resetDwell();announce('已解锁'+c.name+'的专辑彩蛋');}}
+async function flipAgain(){if(state.busy||state.phase!=='reveal')return;musicAction('flip');state.busy=true;$('flipCard').classList.toggle('flipped');await wait(reduced?160:1000);state.busy=false;updateRevealCopy();resetDwell();}
+async function recall(){if(state.phase!=='blackout'||state.busy||state.overlay)return;state.phase='recalling';state.busy=true;resetDwell();$('blackout').querySelector('h2').hidden=true;$('recallImage').src=asset('member',state.current.id);converge(innerWidth/2,innerHeight/2,240);await wait(reduced?150:400);$('recallCard').hidden=false;await $('recallCard').animate([{opacity:0,transform:'scale(.75)'},{opacity:1,transform:'scale(1)'}],{duration:reduced?80:260,fill:'forwards'}).finished;await wait(reduced?250:900);const r=$('slot'+state.current.slot).getBoundingClientRect();const t=$('recallCard').getBoundingClientRect();await $('recallCard').animate([{transform:'none',opacity:1},{transform:`translate(${r.x+r.width/2-t.x-t.width/2}px,${r.y+r.height/2-t.y-t.height/2}px) scale(${r.width/t.width})`,opacity:.8}],{duration:reduced?120:430,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;fillSlot(state.current);$('recallCard').hidden=true;$('recallCard').getAnimations().forEach(a=>a.cancel());$('blackout').querySelector('h2').hidden=false;$('blackout').hidden=true;document.body.classList.remove('cinema');await wait(220);showReveal(true);}
+function fillSlot(c){if(c.slotted)return;const s=$('slot'+c.slot);s.replaceChildren(imageNode(asset('member',c.id),c.name));s.classList.add('filled');s.setAttribute('aria-label',POS[c.slot]+'：'+c.name);c.slotted=true;const r=s.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,65);}
+async function finishCard(){if(state.phase!=='album'||state.busy)return;state.busy=true;state.phase='returning';$('reveal').hidden=true;const c=state.current;if(!c.slotted){const from=$('slot'+c.slot).getBoundingClientRect();converge(from.x+from.width/2,from.y+from.height/2,80);await wait(reduced?100:450);fillSlot(c);}state.drawn.push(c);state.current=null;$('counter').textContent=`已抽 ${state.drawn.length} / 3`;state.busy=false;modalInert();if(state.drawn.length===3)showResults();else{state.phase='table';$('stageTitle').textContent='让直觉，选一张。';modalInert();cards[0]?.el.focus({preventScroll:true});announce('已抽取'+state.drawn.length+'张，继续选择');}resetDwell();}
+function makeReading(){const up=state.drawn.filter(c=>!c.reversed).length;return up===3?'三张正位：可以试着把想法往前推进一步。在愿意投入的方向上，给行动一个小小的开始。':up===0?'三张逆位：先把注意力放回自己。整理节奏、照顾感受，休息也可以是下一步的起点。':!state.drawn[2].reversed?'未来为正位：先处理好当下那件具体的事，再给新的可能留一点空间。':'未来为逆位：给决定多一点酝酿的时间。放慢脚步，观察自己的真实感受。';}
+const closing='塔罗映照的是当下的能量与心境，并非注定的结局——真正落子的人，始终是你自己。';
+function showResults(){musicAction('result');state.phase='result';$('results').hidden=false;$('results').scrollTop=0;$('resultQuestion').textContent=state.question?`关于「${state.question}」，留给此刻的三份心意。`:'没有写下的问题，也可以在心里慢慢回应。';$('resultGrid').replaceChildren();state.drawn.forEach((c,i)=>{const article=document.createElement('article');article.className='result-card glass';const label=document.createElement('div');label.className='position';label.textContent=POS[i]+' · '+SUB[i];const imgs=document.createElement('div');imgs.className='result-images';imgs.append(imageNode(asset('member',c.id),c.name+'成员面'),imageNode(asset('album',c.id),c.name+'专辑彩蛋'));const h=document.createElement('h3');h.textContent=c.name;const o=document.createElement('div');o.className='orientation';o.textContent=c.en+' · '+(c.reversed?'逆位':'正位')+' / '+c.theme;const p=document.createElement('p');p.textContent=c.reversed?c.down:c.up;article.append(label,imgs,h,o,p);$('resultGrid').append(article);});$('readingPanel').replaceChildren();[makeReading(),closing,'本作心意文案为创作表达，仅供娱乐与自我梳理，不代表成员本人观点或传统塔罗固定牌义。'].forEach((text,i)=>{const p=document.createElement('p');p.textContent=text;if(i===2)p.className='disclaimer';$('readingPanel').append(p);});modalInert();$('restart').focus({preventScroll:true});announce('三次相遇已完成，结果已生成');}
+function saveReading(){const content=['BTS · ARIRANG — 属于你的三次相遇',state.question?'心中疑惑：'+state.question:'心中默念',...state.drawn.map((c,i)=>`${POS[i]} / ${SUB[i]}：${c.name} ${c.en}（${c.reversed?'逆位':'正位'}）\n${c.theme}\n${c.reversed?c.down:c.up}`),makeReading(),closing,'心意文案为本作品创作，不代表成员本人观点。'].join('\n\n');const url=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='BTS_ARIRANG_本次心意.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('已保存本次心意');}
+function resetDwell(){dwellTarget?.classList.remove('gesture-hover');dwellTarget=null;dwellSince=0;$('cursor').querySelector('.progress').style.strokeDashoffset=126;}
+function handleHand(now,dt){const cursor=$('cursor');if(state.mode!=='gesture'||!hand.present){cursor.style.opacity=0;resetDwell();previousPose='';activatedTarget=null;return;}const x=hand.x*innerWidth,y=hand.y*innerHeight;cursor.style.left=x+'px';cursor.style.top=y+'px';cursor.style.opacity=state.phase==='blackout'||state.phase==='recalling'?'0':'1';const pose=hand.pose;if(pose!==previousPose){previousPose=pose;poseSince=now;}const held=now-poseSince;
+ if(state.phase==='blackout'){resetDwell();if(pose==='open'&&hand.palmFacing&&held>=200)recall();pinchWas=hand.pinch;return;}
+ if(state.phase==='table'&&!state.overlay&&now-lastGestureAt>1000){if(pose==='open'&&hand.palmFacing&&held>=600&&!state.shuffling){shuffleToggle(true);lastGestureAt=now;}if(pose==='fist'&&held>=400&&state.shuffling){shuffleToggle(false);lastGestureAt=now;}}
+ const pointed=(pose==='point'||hand.pinch);
+ const physicalTarget=pointed?document.elementFromPoint(x,y)?.closest('button[data-gesture]'):null;
+ if(activatedTarget&&physicalTarget!==activatedTarget)activatedTarget=null;
+ let target=physicalTarget;if(state.busy||target?.disabled||target?.closest('[hidden]')||target?.closest('[inert]')||target===activatedTarget)target=null;
+ if(state.phase==='table'&&!state.overlay){hovered=target?.classList.contains('card')?target:null;if(!hovered&&!state.shuffling&&lastHandX!==null&&now-lastHandTime<180){state.impulse+=Math.max(-.7,Math.min(.7,(hand.x-lastHandX)*12));}lastHandX=hand.x;lastHandTime=now;}
+ if(target!==dwellTarget){resetDwell();dwellTarget=target;dwellSince=now;target?.classList.add('gesture-hover');}
+ if(target){const progress=Math.min(1,(now-dwellSince)/1000);cursor.querySelector('.progress').style.strokeDashoffset=126*(1-progress);if(now-lastGestureAt>1000&&(progress>=1||(hand.pinch&&!pinchWas))){lastGestureAt=now;activatedTarget=target;target.click();resetDwell();}}
+ pinchWas=hand.pinch;
+}
+// Motion is time-based; particle counts and pixel ratio are capped.
+const canvas=$('particles'),ctx=canvas.getContext('2d');let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2),particles=[];const dust=Array.from({length:reduced?14:65},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,v:Math.random()*7+2,a:Math.random()*.4+.15}));
+function resize(){document.documentElement.style.setProperty('--header-size',document.querySelector('header').getBoundingClientRect().height+'px');W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);dust.forEach(p=>{p.x%=W;p.y%=H;});}resize();window.addEventListener('resize',resize);
+function burst(x,y,n){if(reduced)n=Math.min(n,20);for(let i=0;i<n&&particles.length<650;i++){const a=Math.random()*Math.PI*2,v=30+Math.random()*190;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.5+Math.random()*.9,max:1.4,r:.5+Math.random()*1.8});}}
+function converge(x,y,n){if(reduced)n=Math.min(n,25);for(let i=0;i<n&&particles.length<650;i++){const a=Math.random()*Math.PI*2,dist=200+Math.random()*Math.max(W,H)*.5;particles.push({x:x+Math.cos(a)*dist,y:y+Math.sin(a)*dist,tx:x,ty:y,life:.35+Math.random()*.25,max:.6,r:.5+Math.random()*1.5});}}
+function render(now){const dt=Math.min(.05,(now-frameTime)/1000);frameTime=now;handleHand(now,dt);ctx.clearRect(0,0,W,H);if(!['blackout','recalling'].includes(state.phase)){for(const p of dust){p.y-=p.v*dt;if(p.y<0)p.y=H;ctx.fillStyle=`rgba(225,204,175,${p.a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}
+ particles=particles.filter(p=>p.life>0);for(const p of particles){p.life-=dt;if(p.tx!==undefined){const f=1-Math.exp(-dt*15);p.x+=(p.tx-p.x)*f;p.y+=(p.ty-p.y)*f;}else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.exp(-dt*1.5);p.vy*=Math.exp(-dt*1.5);}ctx.fillStyle=`rgba(249,224,180,${Math.max(0,p.life/p.max)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+ if(state.phase==='table'&&!state.overlay){const target=state.shuffling?2.1:drag||snapTarget!==null||now<pauseUntil||hovered?.isConnected?0:reduced?0:.055;state.speed+=(target-state.speed)*(1-Math.exp(-dt*5));if(!drag){if(snapTarget!==null){if(reduced){state.angle=snapTarget;snapTarget=null;}else{const steps=Math.ceil(dt/.008),step=dt/steps;for(let j=0;j<steps;j++){snapVelocity+=((snapTarget-state.angle)*motion.stiffness-snapVelocity*motion.damping)*step;state.angle+=snapVelocity*step;}if(Math.abs(snapTarget-state.angle)<.001&&Math.abs(snapVelocity)<.01){state.angle=snapTarget;snapTarget=null;pauseUntil=now+1800;}}}else{state.angle+=state.speed*dt+state.impulse*dt;state.impulse*=Math.exp(-dt*motion.friction);}}if(state.shuffling&&now-lastShuffle>160){shuffleHidden();lastShuffle=now;}}
+ const stage=$('stage');if(!stage.hidden&&cards.length&&state.phase!=='welcome'){const sw=stage.clientWidth,sh=stage.clientHeight;const radius=Math.min(sw*.35,490);cards.forEach((c,i)=>{const a=state.angle+i*Math.PI*2/cards.length,z=Math.cos(a),front=(z+1)/2;const isHover=c.el===hovered;const targetScale=(.57+front*.43)*(isHover?1.18:1);c.scale+=(targetScale-c.scale)*Math.min(1,dt*10);const x=Math.sin(a)*radius,y=(1-front)*-Math.min(sh*.25,80)+(reduced?0:Math.sin(now/1200+i)*4);let px=0,py=0;if(isHover&&motion.magnet&&!drag&&!reduced){const r=c.el.getBoundingClientRect();const cursorX=state.mode==='gesture'?hand.x*W:pointer.x,cursorY=state.mode==='gesture'?hand.y*H:pointer.y;px=Math.max(-1,Math.min(1,(cursorX-r.x-r.width/2)/(r.width/2)));py=Math.max(-1,Math.min(1,(cursorY-r.y-r.height/2)/(r.height/2)));c.el.style.setProperty('--gx',(50+px*40)+'%');c.el.style.setProperty('--gy',(50+py*40)+'%');}const f=1-Math.exp(-dt*12);c.mx+=(px*motion.pull-c.mx)*f;c.my+=(py*motion.pull-c.my)*f;c.rx+=(-py*motion.tilt-c.rx)*f;c.ry+=(px*motion.tilt-c.ry)*f;c.el.style.transform=`translate(calc(-50% + ${x+c.mx}px), calc(-50% + ${y+c.my+(isHover?-16:0)}px)) scale(${c.scale}) rotateX(${c.rx}deg) rotateY(${-Math.sin(a)*16+c.ry}deg)`;c.el.style.zIndex=String(Math.round(front*100)+(isHover?110:0));c.el.style.opacity='1';c.el.style.filter=`brightness(${.48+front*.52})`;c.el.classList.toggle('hovered',isHover);});}
+ renderMotion(now,dt);requestAnimationFrame(render);}
+requestAnimationFrame(render);
+$('question').addEventListener('input',()=>{$('charCount').textContent=$('question').value.length;});$('startMouse').onclick=()=>start('mouse');$('startGesture').onclick=()=>start('gesture');$('controlToggle').onclick=()=>setMode(state.mode==='gesture'?'mouse':'gesture');$('filmToggle').onclick=()=>{if(state.busy||!['welcome','table'].includes(state.phase))return;state.film=!state.film;$('filmToggle').classList.toggle('active',state.film);$('filmToggle').setAttribute('aria-pressed',String(state.film));toast(state.film?'拍摄模式已开启：选牌飞出后黑屏，张掌或点击召回':'已回到普通模式：翻面、彩蛋、归位');};$('shuffle').onclick=()=>shuffleToggle();$('revealAction').onclick=revealAction;$('flipAgain').onclick=flipAgain;$('blackout').onclick=recall;$('restart').onclick=resetRound;$('saveReading').onclick=saveReading;$('helpOpen').onclick=showHelp;$('helpClose').onclick=closeHelp;$('helpDone').onclick=closeHelp;$('handLabel').onchange=()=>{gesture?.setHandLabel($('handLabel').value);toast('左右手识别标签已切换');};$('previewToggle').onchange=updateModeUI;
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('当前浏览器不支持全屏，可按 F11 进入全屏。');}};
+document.addEventListener('fullscreenchange',()=>$('fullscreen').querySelector('span').textContent=document.fullscreenElement?'退出全屏':'全屏');
+
+$('stage').addEventListener('pointerdown',e=>{if(state.phase!=='table'||state.overlay||state.mode!=='mouse'||e.button>0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,moved:false,velocity:0};snapTarget=null;state.impulse=0;});
+window.addEventListener('pointermove',e=>{pointer={x:e.clientX,y:e.clientY,type:e.pointerType};if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.last,elapsed=Math.max(8,e.timeStamp-drag.time);if(!drag.moved&&Math.abs(e.clientY-drag.y)>Math.abs(e.clientX-drag.x)+8){drag=null;return;}if(Math.abs(e.clientX-drag.x)>7){if(!drag.moved){$('stage').setPointerCapture(e.pointerId);$('stage').classList.add('dragging');}drag.moved=true;}if(drag.moved){hovered=null;const delta=dx*motion.sensitivity;state.angle+=delta;drag.velocity=delta/(elapsed/1000);state.impulse=drag.velocity;pauseUntil=performance.now()+1800;}drag.last=e.clientX;drag.time=e.timeStamp;});
+function finishDrag(e){if(!drag||e.pointerId!==drag.id)return;if(drag.moved){musicAction('browse');suppressClickUntil=performance.now()+280;state.impulse=reduced?0:Math.max(-5,Math.min(5,drag.velocity));if(motion.snap)beginSnap();}if($('stage').hasPointerCapture(e.pointerId))$('stage').releasePointerCapture(e.pointerId);$('stage').classList.remove('dragging');drag=null;}
+window.addEventListener('pointerup',finishDrag);window.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId){$('stage').classList.remove('dragging');state.impulse=0;drag=null;beginSnap();}});
+let wheelTimer;$('stage').addEventListener('wheel',e=>{if(state.phase!=='table'||state.overlay)return;musicAction('browse');e.preventDefault();snapTarget=null;hovered=null;state.angle+=Math.max(-.22,Math.min(.22,(e.deltaX||e.deltaY)*motion.sensitivity*.22));state.impulse=0;pauseUntil=performance.now()+1400;clearTimeout(wheelTimer);wheelTimer=setTimeout(beginSnap,150);},{passive:false});
+document.addEventListener('keydown',e=>{const input=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);if(e.key==='Escape'&&!$('motionLab').hidden){$('motionLab').hidden=true;return;}if(e.key.toLowerCase()==='d'&&!input&&!e.ctrlKey&&!e.metaKey){toggleLab();}if(e.key==='Escape'){if(state.overlay==='help')closeHelp();else if(state.phase==='blackout')recall();}if(e.code==='Space'&&!input&&state.phase==='table'&&!state.overlay&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();shuffleToggle();}if(e.key==='Tab'){const modal=state.overlay==='help'?$('help'):!$('reveal').hidden?$('reveal'):!$('results').hidden?$('results'):null;if(!modal)return;const focusable=[...modal.querySelectorAll('button,input,select'),...document.querySelectorAll('#musicControls button')].filter(el=>!el.disabled&&!el.hidden&&el.offsetParent!==null);if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+window.addEventListener('pagehide',()=>gesture?.stop());
+
+const defaults={pull:9,tilt:7,sensitivity:.006,friction:8,stiffness:140,damping:23,snap:true,magnet:true};
+const motionPresets={soft:{...defaults},direct:{...defaults,pull:6,tilt:10,sensitivity:.009,friction:12,stiffness:230,damping:30},light:{...defaults,pull:3,tilt:2,sensitivity:.005,friction:14,stiffness:170,damping:28}};
+const motion={...defaults};let pointer={x:0,y:0,type:'mouse'},snapTarget=null,snapVelocity=0,pauseUntil=0;
+const params=[['pull','磁吸距离',0,18,1,'px'],['tilt','倾斜角度',0,16,1,'°'],['sensitivity','拖动灵敏度',.002,.014,.001,''],['friction','惯性阻力',3,18,1,''],['stiffness','吸附弹力',60,260,10,''],['damping','回弹阻尼',12,36,1,'']];
+function validatedMotion(raw){if(!raw||typeof raw!=='object')throw new Error('参数文件内容不正确');const result={...defaults};for(const [key,label,min,max]of params){if(typeof raw[key]==='number'&&Number.isFinite(raw[key]))result[key]=Math.max(min,Math.min(max,raw[key]));}for(const key of ['snap','magnet'])if(typeof raw[key]==='boolean')result[key]=raw[key];return result;}
+try{const saved=JSON.parse(localStorage.getItem('bts-arirang-motion-v1'));if(saved)Object.assign(motion,validatedMotion(saved));}catch{}
+function saveMotion(){try{localStorage.setItem('bts-arirang-motion-v1',JSON.stringify(motion));}catch{}}
+function beginSnap(){if(!motion.snap||state.phase!=='table'||state.shuffling||!cards.length)return;const step=Math.PI*2/cards.length;const projected=state.angle+(reduced?0:state.impulse/motion.friction);snapTarget=Math.round(projected/step)*step;snapVelocity=reduced?0:Math.max(-4,Math.min(4,state.impulse));state.impulse=0;pauseUntil=performance.now()+1800;}
+function updateLab(){params.forEach(([key,label,min,max,step,unit])=>{const range=$('motion-'+key);range.value=motion[key];range.parentElement.style.setProperty('--fill',((motion[key]-min)/(max-min)*100)+'%');range.parentElement.querySelector('output').textContent=(key==='sensitivity'?motion[key].toFixed(3):motion[key])+unit;});$('snapEnabled').checked=motion.snap;$('magnetEnabled').checked=motion.magnet;document.querySelectorAll('[data-preset]').forEach(b=>{const match=Object.keys(defaults).every(k=>motionPresets[b.dataset.preset][k]===motion[k]);b.classList.toggle('selected',match);b.setAttribute('aria-pressed',String(match));});}
+params.forEach(([key,label,min,max,step,unit])=>{const row=document.createElement('label');row.className='lab-param';const text=document.createElement('span');text.textContent=label;const output=document.createElement('output');const range=document.createElement('input');range.id='motion-'+key;range.type='range';range.min=min;range.max=max;range.step=step;range.value=motion[key];range.setAttribute('aria-label',label);range.oninput=()=>{motion[key]=Number(range.value);saveMotion();updateLab();};row.append(text,output,range);$('labParams').append(row);});
+updateLab();$('snapEnabled').onchange=()=>{motion.snap=$('snapEnabled').checked;if(!motion.snap)snapTarget=null;saveMotion();updateLab();};$('magnetEnabled').onchange=()=>{motion.magnet=$('magnetEnabled').checked;saveMotion();updateLab();};
+function toggleLab(){const lab=$('motionLab');if(state.busy||state.phase==='blackout'||state.phase==='recalling')return;if(state.overlay==='help')closeHelp();lab.hidden=!lab.hidden;if(!lab.hidden){updateLab();$('labClose').focus({preventScroll:true});}}
+$('labOpen').onclick=()=>{if(state.overlay==='help')closeHelp();$('motionLab').hidden=false;updateLab();$('labClose').focus();};$('labClose').onclick=()=>{$('motionLab').hidden=true;$('helpOpen').focus();};
+document.querySelectorAll('[data-preset]').forEach(button=>{button.onclick=()=>{const type=button.dataset.preset;Object.assign(motion,defaults,type==='direct'?{pull:6,tilt:10,sensitivity:.009,friction:12,stiffness:230,damping:30}:type==='light'?{pull:3,tilt:2,sensitivity:.005,friction:14,stiffness:170,damping:28}:{});saveMotion();updateLab();document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('selected',b===button));};});
+$('labReset').onclick=()=>{Object.assign(motion,defaults);saveMotion();updateLab();document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('selected',b.dataset.preset==='soft'));toast('已恢复默认交互参数');};
+$('labExport').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,...motion},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BTS_ARIRANG_交互参数.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};$('labImport').onclick=()=>$('labFile').click();$('labFile').onchange=async()=>{const file=$('labFile').files[0];if(!file)return;try{if(file.size>10000)throw new Error('参数文件过大');const data=JSON.parse(await file.text());if(!params.some(([key])=>typeof data[key]==='number'))throw new Error('请选择本作导出的参数文件');Object.assign(motion,validatedMotion(data));saveMotion();updateLab();toast('参数已应用');}catch(e){toast('未导入：'+e.message);}$('labFile').value='';};
+let panelDrag=null;$('labHandle').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=$('motionLab').getBoundingClientRect();panelDrag={id:e.pointerId,x:e.clientX-r.x,y:e.clientY-r.y};$('labHandle').setPointerCapture(e.pointerId);});$('labHandle').addEventListener('pointermove',e=>{if(panelDrag?.id!==e.pointerId)return;const lab=$('motionLab'),r=lab.getBoundingClientRect();lab.style.left=Math.max(6,Math.min(innerWidth-r.width-6,e.clientX-panelDrag.x))+'px';lab.style.top=Math.max(6,Math.min(innerHeight-r.height-6,e.clientY-panelDrag.y))+'px';lab.style.right='auto';lab.style.bottom='auto';});for(const ev of ['pointerup','pointercancel'])$('labHandle').addEventListener(ev,()=>panelDrag=null);window.addEventListener('resize',()=>{const lab=$('motionLab');lab.style.left='';lab.style.top='';lab.style.right='';lab.style.bottom='';});
+let ball={x:.5,target:.5,v:0,drag:false,id:null},labLast=0;
+function ballMove(clientX){const r=$('labPad').getBoundingClientRect();ball.x=Math.max(.08,Math.min(.92,(clientX-r.x)/r.width));ball.target=ball.x;ball.v=0;}
+$('labBall').onpointerdown=e=>{e.stopPropagation();ball.drag=true;ball.id=e.pointerId;$('labBall').setPointerCapture(e.pointerId);ballMove(e.clientX);};$('labBall').onpointermove=e=>{if(ball.drag&&e.pointerId===ball.id)ballMove(e.clientX);};function releaseBall(){ball.drag=false;ball.target=motion.snap?[.15,.5,.85].reduce((a,b)=>Math.abs(b-ball.x)<Math.abs(a-ball.x)?b:a):ball.x;}for(const ev of ['pointerup','pointercancel'])$('labBall').addEventListener(ev,releaseBall);$('labBall').onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();ball.target=e.key==='Home'?.15:e.key==='End'?.85:Math.max(.15,Math.min(.85,ball.target+(e.key==='ArrowRight'?.35:-.35)));};
+const magneticButtons=new Map();document.addEventListener('pointermove',e=>{const button=e.pointerType==='touch'?null:e.target.closest('.primary,.secondary,.tool');for(const [el,data] of magneticButtons)if(el!==button){data.tx=0;data.ty=0;}if(!button||!motion.magnet||reduced||state.mode==='gesture'||drag)return;const r=button.getBoundingClientRect();let data=magneticButtons.get(button);if(!data){data={x:0,y:0,tx:0,ty:0};magneticButtons.set(button,data);}data.tx=(e.clientX-r.x-r.width/2)/Math.max(1,r.width/2)*motion.pull*.45;data.ty=(e.clientY-r.y-r.height/2)/Math.max(1,r.height/2)*motion.pull*.45;});document.addEventListener('pointerleave',()=>{for(const data of magneticButtons.values()){data.tx=0;data.ty=0;}});
+function renderMotion(now,dt){for(const [el,data]of magneticButtons){if(!motion.magnet||reduced){data.tx=data.ty=0;}const f=1-Math.exp(-dt*14);data.x+=(data.tx-data.x)*f;data.y+=(data.ty-data.y)*f;el.style.translate=`${data.x}px ${data.y}px`;if(!data.tx&&!data.ty&&Math.abs(data.x)+Math.abs(data.y)<.01){el.style.translate='';magneticButtons.delete(el);}}if(!$('motionLab').hidden){if(!ball.drag){if(reduced)ball.x=ball.target;else{const steps=Math.ceil(dt/.008),h=dt/steps;for(let i=0;i<steps;i++){ball.v+=((ball.target-ball.x)*motion.stiffness-ball.v*motion.damping)*h;ball.x+=ball.v*h;}}}$('labBall').style.left=`calc(${ball.x*100}% - 17px)`;if(now-labLast>100){$('labState').textContent=drag?'拖拽中':snapTarget!==null?'磁吸归位':ball.drag?'测试拖拽':state.shuffling?'洗牌中':'实时生效';$('labMetrics').textContent=(state.angle%(Math.PI*2)).toFixed(2)+' rad';labLast=now;}}}
+$('cameraStatus').classList.add('welcome-status');
+window.BTSMotion=Object.freeze({snapshot:()=>({...motion,angle:state.angle,snapping:snapTarget!==null,dragging:!!drag,ballX:ball.x,ballTarget:ball.target})});
+
+// Read-only state snapshot for verification and troubleshooting; never injects fake camera data.
+window.BTSApp=Object.freeze({snapshot:()=>({phase:state.phase,mode:state.mode,film:state.film,shuffling:state.shuffling,drawn:state.drawn.map(c=>({id:c.id,name:c.name,reversed:c.reversed})),remaining:cards.map(c=>c.member.id),current:state.current?{id:state.current.id,name:state.current.name,hasFlipped:state.current.hasFlipped}:null}),members:MEMBERS.map(m=>({id:m.id,name:m.name,en:m.en}))});
+})();
+</script>
+<script defer src="music-config.js?v=20261114-butter1"></script>
+<script defer src="music-controller.js?v=20261114-butter1"></script>
+<script defer src="music-interaction.js?v=20261114-butter1"></script>
+<script defer src="music-player.js?v=20261114-butter1"></script>
+</body></html>
+

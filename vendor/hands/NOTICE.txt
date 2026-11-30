@@ -1,0 +1,15 @@
+MediaPipe Hands browser runtime
+Package: @mediapipe/hands
+Pinned version: 0.4.1675469240
+Copyright: Google LLC and MediaPipe contributors
+License: Apache License 2.0 (see LICENSE)
+Source: https://github.com/google-ai-edge/mediapipe
+Distribution: https://www.npmjs.com/package/@mediapipe/hands/v/0.4.1675469240
+Package files downloaded unchanged from https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/
+
+Bundled model: hand_landmark_lite.tflite (modelComplexity: 0).
+Both SIMD and non-SIMD WASM runtimes are included for browser compatibility.
+hands_solution_simd_wasm_bin.data is intentionally zero bytes in the upstream package.
+No camera_utils dependency is required: the application uses native getUserMedia,
+HTMLVideoElement and a serialized inference loop, and releases camera tracks on exit.
+Camera frames are processed in this browser and are not uploaded by the application.

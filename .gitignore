@@ -1,0 +1,9 @@
+# Generated/local files
+.analysis/
+outputs/
+上线交付/
+*.zip
+*.7z
+*.rar
+.DS_Store
+Thumbs.db
